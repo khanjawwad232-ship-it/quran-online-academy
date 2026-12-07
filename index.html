@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qur'an Online Academy | Tajweed, Hifz, Islamic Knowledge & Urdu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #064e3b;
+            --primary-light: #047857;
+            --accent: #d97706;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: #b45309;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #022c22 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 820px;
+            margin: auto;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: #fcd34d;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 18px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Highlights Bar */
+        .highlights {
+            max-width: 1100px;
+            margin: -35px auto 40px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .highlight-card {
+            background: var(--white);
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        .highlight-card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .highlight-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Section Common */
+        section {
+            padding: 65px 20px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* About Box */
+        .about-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .about-box h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .about-box ul {
+            list-style: none;
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .about-box li {
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .about-box li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Courses Grid */
+        .grid-courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Fees Info Box */
+        .fees-box {
+            background: #ecfdf5;
+            border: 2px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 35px;
+            text-align: center;
+            max-width: 820px;
+            margin: auto;
+        }
+
+        .fees-box h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .fees-box p {
+            color: var(--text-dark);
+            margin-bottom: 18px;
+        }
+
+        /* Reviews */
+        .review-text {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .reviewer-loc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Admission Form */
+        .form-container {
+            background: var(--white);
+            max-width: 700px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.07);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #022c22;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25d366;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .whatsapp-float:hover {
+            background: #1ebe5d;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 1.9rem; }
+            .about-box ul, .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Qur'an <span>Online Academy</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#about">Experience</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#fees">Fees Info</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#admission">Admission</a></li>
+                </ul>
+            </nav>
+            <a href="#admission" class="btn">Free Trial</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+            <h1>Qur'an Online Academy</h1>
+            <p>Live 1-on-1 Qur'an with Tajweed, Hifz-e-Qur'an, Islamic Knowledge & Urdu Classes for Kids and Adults Worldwide. Guided by 10+ Years of Teaching Experience.</p>
+            <div class="hero-buttons">
+                <a href="#admission" class="btn btn-accent">Book Free Trial</a>
+                <a href="https://wa.me/917218245051?text=Assalamu%20Alaikum!%20I%20want%20to%20know%20about%20classes%20at%20Qur'an%20Online%20Academy." target="_blank" class="btn" style="background:#25d366;">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlights -->
+    <div class="highlights">
+        <div class="highlight-card">
+            <h3>10+ Years</h3>
+            <p>Teaching Experience</p>
+        </div>
+        <div class="highlight-card">
+            <h3>Kids & Adults</h3>
+            <p>Separate Pace & Guidance</p>
+        </div>
+        <div class="highlight-card">
+            <h3>1-on-1 Live</h3>
+            <p>Personal Online Sessions</p>
+        </div>
+        <div class="highlight-card">
+            <h3>Free Trial</h3>
+            <p>Try Before You Decide</p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-box">
+            <h3>10+ Years of Dedicated Teaching Experience</h3>
+            <p>At <strong>Qur'an Online Academy</strong>, we help students from different countries learn Qur'an recitation, memorization, essential Islamic knowledge, and Urdu in a calm, friendly, and structured way.</p>
+            <ul>
+                <li>10+ years of experience teaching kids and adults</li>
+                <li>1-on-1 personal attention in every class</li>
+                <li>Flexible class timings for international students</li>
+                <li>Direct & friendly communication on WhatsApp</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <div class="section-title">
+            <h2>Our Classes (Kids & Adults)</h2>
+            <p>Choose the course that matches your learning goals.</p>
+        </div>
+        <div class="grid-courses">
+            <div class="card">
+                <span class="badge">Kids & Adults</span>
+                <h3>Qur'an with Tajweed</h3>
+                <p>Learn proper pronunciation (Makharij), reading fluency, and essential Tajweed rules step by step.</p>
+            </div>
+            <div class="card">
+                <span class="badge">Kids & Adults</span>
+                <h3>Hifz-e-Qur'an</h3>
+                <p>Structured Qur'an memorization with regular daily lessons and revision support.</p>
+            </div>
+            <div class="card">
+                <span class="badge">Kids & Adults</span>
+                <h3>Islamic Knowledge</h3>
+                <p>Learn daily Masnoon Duas, Six Kalimas, complete Salah (Namaz) method, and basic Islamic manners (Adaab).</p>
+            </div>
+            <div class="card">
+                <span class="badge">Kids & Adults</span>
+                <h3>Urdu Classes</h3>
+                <p>Learn to read, write, and speak Urdu easily—great for kids growing up abroad and adult learners.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly Fees Section -->
+    <section id="fees">
+        <div class="section-title">
+            <h2>Monthly Fees</h2>
+            <p>Clear and flexible fee structure based on student needs.</p>
+        </div>
+        <div class="fees-box">
+            <h3>Fees Are Different for Kids & Adults</h3>
+            <p>Monthly fees depend on whether the student is a <strong>child or an adult</strong>, the <strong>course</strong>, and <strong>weekly class days</strong>. Your exact monthly fee will be <strong>decided after chatting on WhatsApp</strong>.</p>
+            <a href="https://wa.me/917218245051?text=Assalamu%20Alaikum!%20Please%20share%20monthly%20fee%20details%20for%20Kids%20/%20Adult%20classes." target="_blank" class="btn btn-accent">Discuss Fees on WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Student & Parents Reviews -->
+    <section id="reviews">
+        <div class="section-title">
+            <h2>Student & Parents Reviews</h2>
+            <p>What parents and learners say about their experience.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <p class="review-text">"Very patient and experienced teacher. My two kids improved their Tajweed and daily Duas quickly and look forward to every class."</p>
+                <div class="reviewer-name">Mrs. Ayesha Khan</div>
+                <div class="reviewer-loc">Parent • United Kingdom</div>
+            </div>
+            <div class="card">
+                <p class="review-text">"As an adult learner, I felt comfortable from day one. Clear guidance on Tajweed and Salah made learning easy."</p>
+                <div class="reviewer-name">Tariq Mahmood</div>
+                <div class="reviewer-loc">Adult Student • Canada</div>
+            </div>
+            <div class="card">
+                <p class="review-text">"Our children are learning Qur'an, Islamic manners, and Urdu from home. Communication on WhatsApp is always smooth and helpful."</p>
+                <div class="reviewer-name">Farhana Siddiqui</div>
+                <div class="reviewer-loc">Parent • United States</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Admission Form -->
+    <section id="admission">
+        <div class="section-title">
+            <h2>Online Admission & Trial Request</h2>
+            <p>Fill out this form and send your details directly to WhatsApp.</p>
+        </div>
+        <div class="form-container">
+            <form id="admissionForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student Type *</label>
+                        <select id="studentType" required>
+                            <option value="Kid">Kid</option>
+                            <option value="Adult">Adult</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Country & Timezone *</label>
+                        <input type="text" id="country" placeholder="e.g., UK, USA, UAE, etc." required>
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Number *</label>
+                        <input type="tel" id="phone" placeholder="With country code" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Course *</label>
+                    <select id="course" required>
+                        <option value="Qur'an with Tajweed">Qur'an with Tajweed</option>
+                        <option value="Hifz-e-Qur'an">Hifz-e-Qur'an</option>
+                        <option value="Islamic Knowledge">Islamic Knowledge (Duas, Salah, Adaab)</option>
+                        <option value="Urdu Classes">Urdu Classes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message / Preferred Timing (Optional)</label>
+                    <textarea id="notes" rows="3" placeholder="Write preferred days, time, or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-accent" style="width: 100%; font-size: 1.05rem;">Send Request on WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Qur'an Online Academy</strong></p>
+        <p style="font-size: 0.9rem; margin-top: 8px;">10+ Years Experience • Qur'an with Tajweed, Hifz-e-Qur'an, Islamic Knowledge & Urdu Classes</p>
+        <p style="font-size: 0.85rem; margin-top: 8px;">WhatsApp: +91 7218245051</p>
+        <p style="font-size: 0.8rem; margin-top: 15px; color: #94a3b8;">© 2026 Qur'an Online Academy. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917218245051?text=Assalamu%20Alaikum!%20I%20would%20like%20to%20connect%20with%20Qur'an%20Online%20Academy." target="_blank" class="whatsapp-float">
+        💬 WhatsApp
+    </a>
+
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            const academyNumber = "917218245051";
+
+            const name = document.getElementById("studentName").value;
+            const type = document.getElementById("studentType").value;
+            const country = document.getElementById("country").value;
+            const phone = document.getElementById("phone").value;
+            const course = document.getElementById("course").value;
+            const notes = document.getElementById("notes").value;
+
+            const message = `*Qur'an Online Academy - New Request*%0A%0A` +
+                            `*Student Name:* ${name}%0A` +
+                            `*Category:* ${type}%0A` +
+                            `*Country/Timezone:* ${country}%0A` +
+                            `*WhatsApp:* ${phone}%0A` +
+                            `*Course:* ${course}%0A` +
+                            `*Notes:* ${notes || 'None'}`;
+
+            const whatsappURL = `https://wa.me/${academyNumber}?text=${message}`;
+            window.open(whatsappURL, "_blank");
+        }
+    </script>
+
+</
